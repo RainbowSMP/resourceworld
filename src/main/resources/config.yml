@@ -1,0 +1,70 @@
+world:
+  name: "resource_world"
+  settings:
+    difficulty: hard
+
+    distance:
+      view: 6
+      simulation: 2
+
+    spawn_flags:
+      monsters: true
+      animals: true
+
+    border:
+      enabled: true
+      center:
+        x: 0
+        z: 0
+      size: 5000
+
+    rules:
+      keep inventory: true
+
+reset:
+  zone: "America/New_York"
+
+  schedule:
+    day: monday
+    time: "02:00"
+
+  console_actions:
+    - "espawn <player>"
+
+commands:
+  mode: blacklist # whitelist/blacklist
+  list:
+    - sethome
+    - claim
+
+warnings:
+  enabled: true
+  threshold:
+    - 60 # in seconds
+    - 30 # in seconds
+    - 15 # in seconds
+    - 5 # in seconds
+
+messages:
+  warning:
+    enabled: true
+    type: title, action bar
+    action_bar:
+      message: "<white>The resource world is resetting in <#74ea31><seconds> <white>seconds!"
+    title:
+      main: "<#74ea31><bold>RESOURCE WORLD</bold></#74ea31>"
+      sub: "<white>The world is resetting in <seconds>s!"
+      fade_in: 40
+      stay: 40
+      fade_out: 40
+
+  world_reset_broadcast:
+    enabled: true
+    type: list
+    messages:
+      - ""
+      - "<#74ea31>█ <bold>RESOURCE WORLD</bold></#74ea31>"
+      - ""
+      - "<white>The resource world has been successfully reset"
+      - "<white>with fresh ores, caves, structures and resources!"
+      - ""
